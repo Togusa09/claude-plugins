@@ -1,0 +1,16 @@
+{
+  "name": "anarksoft-plugins",
+  "owner": {
+    "name": "Ben Hockley"
+  },
+  "metadata": {
+    "description": "Plugins for Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "tutor",
+      "source": "./plugins/tutor",
+      "description": "A tutor agent and /tutorial skill that write hands-on tutorials pitched to what you already know, plus a reference wiki of the theory behind them."
+    }
+  ]
+}

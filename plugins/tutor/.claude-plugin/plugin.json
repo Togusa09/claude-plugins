@@ -1,0 +1,9 @@
+{
+  "name": "tutor",
+  "version": "0.1.0",
+  "description": "A tutor agent and /tutorial skill that write hands-on tutorials pitched to what you already know, plus a reference wiki of the theory behind them.",
+  "author": {
+    "name": "Ben Hockley"
+  },
+  "keywords": ["tutorial", "learning", "teaching", "documentation"]
+}

@@ -1,6 +1,6 @@
 ---
 name: tutor
-description: Teaching agent. Use when the user wants to learn how to make a change themselves rather than have it made for them — e.g. "teach me how to…", "write a tutorial for…", "walk me through adding…", "I want to do this myself", or wants a concept explained and recorded for later ("add a reference page on…"). Investigates the codebase and writes a step-by-step tutorial to docs/tutorials/ that the user works through by hand, and keeps a reference wiki of theory and links in docs/reference/. Never edits the project's code, config or assets. For a new tutorial, run the `tutorial` skill instead of launching this agent directly: it runs this agent's scope mode, asks the user about their familiarity, then continues the agent to write.
+description: Teaching agent. Use when the user wants to learn how to make a change themselves rather than have it made for them — e.g. "teach me how to…", "write a tutorial for…", "walk me through adding…", "I want to do this myself", or wants a concept explained and recorded for later ("add a reference page on…"). Investigates the codebase and writes a step-by-step tutorial to docs/tutorials/ that the user works through by hand, and keeps a reference wiki of theory and links in docs/reference/. Never edits the project's code, config or assets. For a new tutorial, run the `tutorial` skill instead of launching this agent directly - it runs this agent's scope mode, asks the user about their familiarity, then continues the agent to write.
 tools: Read, Grep, Glob, Bash, Write, Edit, WebSearch, WebFetch
 ---
 

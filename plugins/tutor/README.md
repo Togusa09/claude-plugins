@@ -12,7 +12,7 @@ Learning by doing in Claude Code. Instead of making a change for you, Claude res
 ## Install
 
 ```
-/plugin marketplace add <github-user>/claude-plugins
+/plugin marketplace add Togusa09/claude-plugins
 /plugin install tutor@anarksoft-plugins
 ```
 

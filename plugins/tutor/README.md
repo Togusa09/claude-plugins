@@ -7,6 +7,9 @@ Learning by doing in Claude Code. Instead of making a change for you, Claude res
 | Component | Name | What it does |
 |---|---|---|
 | Skill | `/tutor:tutorial <topic>` | Asks the tutor to scope the topic, asks you how familiar you are with each area it needs, records the answers, then has the tutor write the tutorial at the right level. |
+| Skill | `/tutor:stuck [what's wrong]` | Helps when you're stuck partway through a tutorial. Works out which step you're on, answers problems outside the lesson directly (UI that doesn't match, setup, mistakes in the tutorial) and gives graduated hints for the lesson itself. Never edits your code. |
+| Skill | `/tutor:check [step N \| all]` | Checks your work when you think you've finished a step or the tutorial: runs the checks and tests, compares with the reference solution, flags anything that will break later steps, and moves your progress on. Can also ask a question or two to check you understood, if you want that. |
+| Skill | `/tutor:clarify <step or topic>` | Asks what was unclear about a tutorial step or wiki entry, then has the tutor rewrite just that part. Use `git diff` to see what changed. |
 | Agent | `tutor:tutor` | Researches the codebase and writes tutorials and wiki entries. It only writes inside the tutorial and reference folders and never edits your code. |
 
 ## Install
@@ -24,6 +27,34 @@ Learning by doing in Claude Code. Instead of making a change for you, Claude res
 
 You'll be asked how familiar you are with up to 8 topics the tutorial depends on. Your answers go into `docs/tutorials/LEARNER.md`, so you're only asked about each topic once. Edit that file at any time to move a topic between **Known**, **Familiar** and **New**.
 
+Each step has collapsed hints and its own collapsed reference solution, so you can get help without seeing the whole answer.
+
+When you get stuck:
+
+```
+/tutor:stuck the Check in step 3 prints 0 instead of 9.8
+/tutor:stuck I can't find the Physics section in Project Settings
+```
+
+You get a direct answer if the problem is outside what the step teaches. If it's the lesson itself, you get one hint at a time and choose when to ask for the next, ending with the step's reference solution. Hints start vaguer for topics you rated Known and more concrete for topics you rated New.
+
+When you've finished a step, or the whole tutorial:
+
+```
+/tutor:check
+/tutor:check all
+```
+
+With no argument it checks every step you've worked on since your progress was last moved on. To skip an earlier step, mark it done in `docs/tutorials/README.md`, or ask Claude to. The first time, you're asked whether you also want questions to check your understanding. The answer is saved under Preferences in `docs/tutorials/LEARNER.md` as `Understanding questions: on` or `off`; change it there at any time.
+
+When a step needs more explanation, or turns out to be wrong:
+
+```
+/tutor:clarify step 4 — why a quaternion and not Euler angles?
+```
+
+The step is rewritten in place; `git diff` shows the change.
+
 You can also talk to the agent directly, for example "ask the tutor to review my attempt at the last tutorial" or "ask the tutor to explain how the event loop works and add a reference page".
 
 ## Files it writes in your project
@@ -31,6 +62,7 @@ You can also talk to the agent directly, for example "ask the tutor to review my
 | Path | Contents |
 |---|---|
 | `docs/tutorials/YYYY-MM-DD-topic.md` | The tutorials |
+| `docs/tutorials/README.md` | Index of tutorials, with each one's status (`Not started`, `Step N of M`, `Paused (step N of M)`, `Done`) |
 | `docs/tutorials/LEARNER.md` | Your learner profile |
 | `docs/reference/` | The reference wiki, one topic per file, with an index at `README.md` |
 
@@ -41,3 +73,19 @@ Tutorials live in `learning/tutorials/` and the reference wiki in `learning/refe
 ```
 
 The agent follows your project's `CLAUDE.md` and the skills in `.claude/skills/` when deciding what conventions to teach, so tutorials match your codebase's language and style.
+
+## Keeping Claude from doing the tutorial for you
+
+Outside `/tutor:stuck`, Claude may simply fix your code if you mention a problem. To stop that across sessions, add a line like this to your project's `CLAUDE.md`:
+
+```markdown
+If a tutorial in `docs/tutorials/README.md` is in progress, don't edit the files it covers unless I ask you to. Help with `/tutor:stuck` instead.
+```
+
+## Stopping or pausing
+
+The tutor only holds back while a tutorial is in progress (`Step N of M` in `docs/tutorials/README.md`). For problems in code no in-progress tutorial covers, Claude helps normally. To turn tutor help off, from lightest to heaviest:
+
+1. **Pause the tutorial.** Tell Claude "pause the tutorial" (or "I'm stopping the tutorial"), or set its status to `Paused (step N of M)` yourself. This also lifts the `CLAUDE.md` line above, since it only covers tutorials in progress. Resume by running `/tutor:stuck` or `/tutor:check` on it, or by asking Claude to resume it.
+2. **Disable the plugin**: `/plugin disable tutor@anarksoft-plugins`.
+3. **Remove the `CLAUDE.md` line**, if you added it. It's yours, not the plugin's, so it stays in force even if the plugin is uninstalled.

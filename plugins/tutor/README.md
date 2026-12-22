@@ -10,7 +10,7 @@ Learning by doing in Claude Code. Instead of making a change for you, Claude res
 | Skill | `/tutor:stuck [what's wrong]` | Helps when you're stuck partway through a tutorial. Works out which step you're on, answers problems outside the lesson directly (UI that doesn't match, setup, mistakes in the tutorial) and gives graduated hints for the lesson itself. Never edits your code. |
 | Skill | `/tutor:check [step N \| all]` | Checks your work when you think you've finished a step or the tutorial: runs the checks and tests, compares with the reference solution, flags anything that will break later steps, and moves your progress on. Can also ask a question or two to check you understood, if you want that. |
 | Skill | `/tutor:clarify <step or topic>` | Asks what was unclear about a tutorial step or wiki entry, then has the tutor rewrite just that part. Use `git diff` to see what changed. |
-| Agent | `tutor:tutor` | Researches the codebase and writes tutorials and wiki entries. It only writes inside the tutorial and reference folders and never edits your code. |
+| Agent | `tutor:tutor` | Researches the codebase and writes tutorials and wiki entries. It only writes inside the tutorial and reference folders and your learner profile, and never edits your code. |
 
 ## Install
 
@@ -25,7 +25,7 @@ Learning by doing in Claude Code. Instead of making a change for you, Claude res
 /tutor:tutorial add rate limiting to the API client
 ```
 
-You'll be asked how familiar you are with up to 8 topics the tutorial depends on. Your answers go into `docs/tutorials/LEARNER.md`, so you're only asked about each topic once. Edit that file at any time to move a topic between **Known**, **Familiar** and **New**.
+You'll be asked how familiar you are with up to 8 topics the tutorial depends on. Your answers go into your learner profile, `.tutor/LEARNER.md`, so you're only asked about each topic once. Edit that file at any time to move a topic between **Known**, **Familiar** and **New**.
 
 Each step has collapsed hints and its own collapsed reference solution, so you can get help without seeing the whole answer.
 
@@ -45,7 +45,7 @@ When you've finished a step, or the whole tutorial:
 /tutor:check all
 ```
 
-With no argument it checks every step you've worked on since your progress was last moved on. To skip an earlier step, mark it done in `docs/tutorials/README.md`, or ask Claude to. The first time, you're asked whether you also want questions to check your understanding. The answer is saved under Preferences in `docs/tutorials/LEARNER.md` as `Understanding questions: on` or `off`; change it there at any time.
+With no argument it checks every step you've worked on since your progress was last moved on. To skip an earlier step, mark it done in `docs/tutorials/README.md`, or ask Claude to. The first time, you're asked whether you also want questions to check your understanding. The answer is saved under Preferences in `.tutor/LEARNER.md` as `Understanding questions: on` or `off`; change it there at any time.
 
 When a step needs more explanation, or turns out to be wrong:
 
@@ -63,14 +63,29 @@ You can also talk to the agent directly, for example "ask the tutor to review my
 |---|---|
 | `docs/tutorials/YYYY-MM-DD-topic.md` | The tutorials |
 | `docs/tutorials/README.md` | Index of tutorials, with each one's status (`Not started`, `Step N of M`, `Paused (step N of M)`, `Done`) |
-| `docs/tutorials/LEARNER.md` | Your learner profile |
 | `docs/reference/` | The reference wiki, one topic per file, with an index at `README.md` |
+| `.tutor/LEARNER.md` | Your learner profile |
+| `.tutor/.gitignore` | Contains `*`, so git ignores the `.tutor/` folder |
 
 To use other folders, say so in your project's `CLAUDE.md`, for example:
 
 ```markdown
 Tutorials live in `learning/tutorials/` and the reference wiki in `learning/reference/`.
 ```
+
+### Your learner profile stays private
+
+The tutorials and the wiki are the same for everyone, so they're committed: progress tracking and `/tutor:clarify` rely on their git history. Your learner profile is about you (what you know, and the preferences you've set), so it goes in its own folder, `.tutor/`, along with a `.gitignore` that contains just `*`. That one line makes git ignore the folder and everything in it, without changing your project's own `.gitignore`. Everyone who works through tutorials in the repository gets their own profile.
+
+The profile lives in one checkout, so a fresh clone starts with an empty one. To keep it somewhere else, name the folder in `CLAUDE.md`:
+
+```markdown
+The learner profile lives in `~/.claude/tutor/`.
+```
+
+A folder outside the project lets one profile follow you across projects. Claude needs permission to write outside the project folder, so add the folder to `additionalDirectories` in your settings (or with `/permissions`). If you do want the profile committed, name a folder inside the repository and say in `CLAUDE.md` that the profile should be committed. The tutor then leaves out the `.gitignore`.
+
+Earlier versions kept the profile at `docs/tutorials/LEARNER.md`. If yours is still there, the next tutor skill you run offers to move it. Git history still holds the old copy; removing it from there means rewriting history, which is up to you.
 
 The agent follows your project's `CLAUDE.md` and the skills in `.claude/skills/` when deciding what conventions to teach, so tutorials match your codebase's language and style.
 

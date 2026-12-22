@@ -58,4 +58,5 @@ Give the learner what the tutor reports:
 
 - The files changed, with a line on each change. Remind them that `git diff` shows the exact edits.
 - Whether the change affects work they've already done (for example, a rewritten step they've completed now uses a different name), and what to adjust.
-- Any tier change the tutor suggests. Move the topic in `docs/tutorials/LEARNER.md` only if the learner agrees.
+- Any tier change the tutor suggests. Move the topic in the learner profile, found with [learner-profile.md](../../references/learner-profile.md), only if the learner agrees.
+- If the tutor says the profile is still in the tutorials folder, offer to move it, as learner-profile.md describes.

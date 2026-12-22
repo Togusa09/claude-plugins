@@ -17,12 +17,12 @@ Follow section 0 of [finding-the-step.md](../../references/finding-the-step.md).
 ## Ground rules
 
 - **Don't edit the project's files**: no code, scenes, config or assets. If the learner explicitly asks you to fix something, it's their call: confirm once, then do it.
-- You may write the status in `docs/tutorials/README.md`, Review notes at the end of the tutorial (only if the learner wants them), and `docs/tutorials/LEARNER.md` (preferences, and tier changes the learner agrees to).
+- You may write the status in `docs/tutorials/README.md`, Review notes at the end of the tutorial (only if the learner wants them), and the learner profile `LEARNER.md` (preferences, and tier changes the learner agrees to).
 - Bash for reading and for running the project's own checks, builds, tests and linters. Nothing that changes source files, git state or installed packages.
 
 ## 1. Understanding questions: the learner's preference
 
-Look in the Preferences section of `docs/tutorials/LEARNER.md` for a line `- Understanding questions: on` or `- Understanding questions: off`.
+Find the learner profile with [learner-profile.md](../../references/learner-profile.md), offering to move an old one if it's still in the tutorials folder. Look in its Preferences section for a line `- Understanding questions: on` or `- Understanding questions: off`.
 
 If there isn't one, ask before checking anything, with AskUserQuestion:
 
@@ -33,9 +33,9 @@ If there isn't one, ask before checking anything, with AskUserQuestion:
   - `No, just code`: "Only check the code."
 - `multiSelect: false`.
 
-Add the answer to Preferences as `- Understanding questions: on` or `- Understanding questions: off` (create `LEARNER.md` or its Preferences section if missing). Then tell the learner, in a line or two:
+Add the answer to Preferences as `- Understanding questions: on` or `- Understanding questions: off` (if the profile is missing, create it as learner-profile.md describes; if its Preferences section is missing, add one). Then tell the learner, in a line or two:
 
-- the setting is saved in `docs/tutorials/LEARNER.md`, under Preferences, as `Understanding questions: on` (or `off`);
+- the setting is saved in their learner profile (give its path), under Preferences, as `Understanding questions: on` (or `off`);
 - they can change it by editing that line, or by asking Claude to turn questions on or off;
 - with questions on, they can still say "skip" to any question.
 

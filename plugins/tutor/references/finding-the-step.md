@@ -30,7 +30,7 @@ The `stuck` and `check` skills restrict what Claude does (hints instead of fixes
 2. Otherwise, the one the index marks `Step N of M`. If more than one is, ask which.
 3. Otherwise, the newest file in `docs/tutorials/`.
 
-Read the whole tutorial, so you know each step's files, snippets, Hints and Check. Read `docs/tutorials/LEARNER.md` too.
+Read the whole tutorial, so you know each step's files, snippets, Hints and Check. Read the learner profile too, found with [learner-profile.md](learner-profile.md). If an old profile is still in the tutorials folder, offer to move it, as that file describes, unless this skill run has already asked.
 
 ## 2. What the learner has done
 

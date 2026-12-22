@@ -11,6 +11,11 @@
       "name": "tutor",
       "source": "./plugins/tutor",
       "description": "A tutor agent and skills that write hands-on tutorials pitched to what you already know, help with hints when you get stuck, and keep a reference wiki of the theory behind them."
+    },
+    {
+      "name": "blender",
+      "source": "./plugins/blender",
+      "description": "A Blender technical artist agent that works in a live Blender session through the Blender MCP server, plus a skill with the rules for exporting game-ready assets to Unity and Godot."
     }
   ]
 }

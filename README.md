@@ -7,6 +7,7 @@ A Claude Code plugin marketplace.
 | Plugin | What it does |
 |---|---|
 | [tutor](plugins/tutor/README.md) | Writes hands-on tutorials for changes you want to make yourself, pitched to what you already know, plus a reference wiki of the theory behind them. |
+| [blender](plugins/blender/README.md) | A Blender technical artist agent that works through the Blender MCP server and exports game-ready FBX/glTF for Unity and Godot. |
 
 ## Install
 

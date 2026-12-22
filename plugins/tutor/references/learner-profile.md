@@ -11,6 +11,8 @@ The profile is `LEARNER.md` in the **learner folder**:
 
 The learner folder is set separately from the tutorials folder. A `CLAUDE.md` line that moves the tutorials doesn't move the profile.
 
+The learner folder also holds the learner's records, in `learning-records/` (see [learning-records.md](learning-records.md)).
+
 ## Reading it
 
 If there's no profile yet, treat every topic as Familiar. Don't create one just to read it.
@@ -29,7 +31,7 @@ If the folder exists but has no `.gitignore`, don't add one: the learner may hav
 
 How much the learner already knows. The tutor reads this before writing a tutorial or wiki entry, and pitches each topic to its tier. Topics here are broad areas ("git", "SQL"), not single facts.
 
-`/tutor:tutorial` adds topics here after asking the learner. Edit it by hand at any time: move a topic between tiers, or add notes after a dash.
+`/tutor:tutorial` adds topics here after asking the learner. Edit it by hand at any time: move a topic between tiers, or add notes after a dash. A number after a topic (`— see 0007`) points to the record in `learning-records/` that the tier is based on.
 
 ## Known
 Don't explain these. Write no wiki entry. Mention a project-specific convention in one line where the step uses it, or link the official docs.

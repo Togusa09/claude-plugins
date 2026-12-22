@@ -59,6 +59,8 @@ If the learner answers with "Other", read their note, map it to a tier, and keep
 
 Add each answered topic to `LEARNER.md` as a bullet under its tier (`Know it well` → Known, `Some familiarity` → Familiar, `New to me` → New). Keep any note as `- <topic> — <note>`. If the topic is already in another tier, move it. Don't add assumed topics; they stay unrated so they come up again.
 
+If an "Other" note says more about what the learner knows than the tier can, such as "I know SQL well but have never written a migration", also write a `stated` learning record for it, following [learning-records.md](../../references/learning-records.md). Plain tier answers get no record.
+
 ## 4. Write
 
 Continue the **same** tutor with SendMessage (load it with ToolSearch `select:SendMessage` if it isn't loaded yet):

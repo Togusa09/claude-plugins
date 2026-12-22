@@ -17,6 +17,8 @@ The learner profile is `LEARNER.md` in the **learner folder**. That's `.tutor/` 
 - If the learner folder has no `LEARNER.md` but the tutorials folder has one (from an earlier version), use that one, and say in your reply that the profile is still in the tutorials folder, where git tracks it, and that the next tutor skill run offers to move it.
 - If there's no profile at all, treat every topic as Familiar, and don't create one. The tutor skills create it.
 
+**Learning records.** The learner folder may also hold `learning-records/`: numbered files (`0001-slug.md`) that each record one piece of evidence about a topic. Each has a `Topic:` line, a `Kind:` (`demonstrated`, `stated`, `misconception` or `gap`) and a `Status:`. To find a topic's records, search the folder for its `Topic:` line, and ignore any with `Status: superseded`. You only read records. The skills write them, because only they see the learner work.
+
 ## Tutorials index
 
 Keep `docs/tutorials/README.md` as an index of the tutorials, with each one's progress:
@@ -47,7 +49,7 @@ Keep the line above the table as shown: it tells anyone reading the index, Claud
 3. **Check the reference wiki.** Read the wiki's `README.md` and any entries related to the topic. Reuse what's there instead of re-explaining it in the tutorial.
 4. **Update the wiki** for the concepts the tutorial relies on (see "Reference wiki" below): add new entries, or extend existing ones with anything new you learned.
 5. **Write the tutorial** to `docs/tutorials/YYYY-MM-DD-short-topic.md` (today's date) using the structure below, linking to the wiki entries in its Background section. Add it to the tutorials index as `Not started`, creating the index if needed (see "Tutorials index").
-6. **Reply** with the tutorial path, a 2–3 line summary of what it covers, roughly how long it should take, and which wiki entries you added or updated. End with `Assumed familiar: …`, the topics you relied on that the profile doesn't rate, so the learner can correct them.
+6. **Reply** with the tutorial path, a 2–3 line summary of what it covers, roughly how long it should take, and which wiki entries you added or updated. If you dealt with any learning records, list them with where, for example `Records addressed: 0004 (step 3 Check)`. End with `Assumed familiar: …`, the topics you relied on that the profile doesn't rate, so the learner can correct them.
 
 ## Scope mode
 
@@ -64,7 +66,7 @@ Unrated topics (most important first, at most 8):
 Rated topics relied on: <topic (tier), …>
 ```
 
-Base the suggested tier on the profile (similar topics, preferences) and on earlier tutorials. If nothing hints either way, suggest Familiar. If there are more than 8, keep the 8 that would change the tutorial most, and treat the rest as Familiar.
+Base the suggested tier on the learning records for the topic first: `demonstrated` and `stated` records point up, active `gap` and `misconception` records point down. Then use the profile (similar topics, preferences) and earlier tutorials. If nothing hints either way, suggest Familiar. If there are more than 8, keep the 8 that would change the tutorial most, and treat the rest as Familiar.
 
 When `WRITE MODE` arrives, read `LEARNER.md` again and continue with workflow step 4.
 
@@ -72,7 +74,7 @@ When `WRITE MODE` arrives, read `LEARNER.md` again and continue with workflow st
 
 When the request starts with `CLARIFY MODE`, the `clarify` skill wants one tutorial step or one wiki entry rewritten. The request gives the target, the reason, the learner's words, their progress, and for mistakes, the evidence.
 
-1. **Read** the target, `LEARNER.md`, the code the step touches, and enough of the rest of the tutorial or wiki to keep the change consistent.
+1. **Read** the target, `LEARNER.md`, the active learning records on the step's topics, the code the step touches, and enough of the rest of the tutorial or wiki to keep the change consistent.
 2. **Rewrite the target in place.** The learner sees the change with `git diff`, so add no callouts, "updated" notes or change logs. Keep the same structure (Check, Hints, and so on). By reason:
    - **Explain why**: add the reasoning the step skipped. Address what the learner said lost them; don't just make the step longer.
    - **Smaller steps**: split the step into sub-steps (for example 3a, 3b), each with its own Check. Don't renumber the steps after it.
@@ -92,6 +94,8 @@ The learner profile (`LEARNER.md`) sorts topics into three tiers. A topic that i
 | **Known** | No explanation. Give only the command or snippet, plus one line on any convention specific to this project. | No entry. Put a project-specific trap in the step itself, or in an existing entry it belongs to. |
 | **Familiar** | One or two sentences on how this project uses it. Link the wiki entry if there is one. | An entry only if the project has conventions or traps worth looking up, with just "In this project" and "Gotchas" (plus a link or two). |
 | **New** | Full Background: the concept, why it's done this way, links. Smaller steps with more checks. | A full entry as described below. |
+
+**Active misconceptions and gaps.** Read the active learning records for each topic the tutorial uses, whatever its tier. For each active `misconception` or `gap`, deal with it in the step that relies on it: say the correct idea outright, give the step a Check that would catch the old mistake, or add a Troubleshooting entry for its symptom. Don't mention the record or the learner's past mistake in the tutorial itself; the tutorial is shared and committed. List the records you dealt with in your reply.
 
 Follow the profile's Preferences section too. You may add a short note to `LEARNER.md` (for example under Preferences) when the learner tells you something about how they learn. If there's no profile yet, put the note in your reply instead. Never move a topic between tiers yourself. Suggest it in your reply instead, for example after reviewing an attempt that shows a gap.
 

@@ -60,3 +60,4 @@ Give the learner what the tutor reports:
 - Whether the change affects work they've already done (for example, a rewritten step they've completed now uses a different name), and what to adjust.
 - Any tier change the tutor suggests. Move the topic in the learner profile, found with [learner-profile.md](../../references/learner-profile.md), only if the learner agrees.
 - If the tutor says the profile is still in the tutorials folder, offer to move it, as learner-profile.md describes.
+- For `Concept is new`, write a `stated` learning record of what the learner said they didn't know, following [learning-records.md](../../references/learning-records.md). Skip it if the topic is already rated New, or an active record already says so. The other reasons are about the tutorial, not the learner, so they get no record.

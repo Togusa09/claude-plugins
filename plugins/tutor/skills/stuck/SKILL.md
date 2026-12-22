@@ -18,7 +18,7 @@ Follow section 0 of [finding-the-step.md](../../references/finding-the-step.md).
 
 - **Don't edit the project's files**: no code, scenes, config or assets. Show what to change and let the learner type it.
 - If the learner explicitly asks you to make the fix, it's their call. Confirm once that they want to skip working it out, then do it, and point them to the step's reference solution so they can see the intended version.
-- The only file you write yourself is the status column of the tutorials index (`docs/tutorials/README.md`), and `LEARNER.md` when the learner agrees to a tier change. Changes to the tutorial or the wiki go through `/tutor:clarify`.
+- The only files you write yourself are the status column of the tutorials index (`docs/tutorials/README.md`), `LEARNER.md` when the learner agrees to a tier change, and learning records (section 7). Changes to the tutorial or the wiki go through `/tutor:clarify`.
 - Bash for reading only: `git status`, `git diff`, `git log`, and running the project's own checks or tests to see what happens.
 
 ## 1. Find the tutorial and step
@@ -68,7 +68,12 @@ When they think it's fixed, have them run the step's Check (or run it yourself).
 
 ## 7. Feed back
 
-- **Tier gaps.** If a lesson problem shows a gap in a topic rated Known or Familiar, suggest moving it down a tier. Move it in `LEARNER.md` only if the learner agrees.
+- **Learning records.** Once the step's Check passes, follow [learning-records.md](../../references/learning-records.md). Record only lesson problems, never incidental ones:
+  - `misconception`: the learner believed something wrong about the concept, and the hints corrected it.
+  - `gap`: the problem needed the Concept rung or later because they didn't know the idea.
+
+  If the problem matched an active record, add no new one. A repeat is useful to know, though, so mention it when suggesting a tier change. Tell the learner in one line what you recorded.
+- **Tier gaps.** If a lesson problem shows a gap in a topic rated Known or Familiar, suggest moving it down a tier, citing the record. Move it in `LEARNER.md` only if the learner agrees.
 - **Tutorial gaps.** If the problem is one other learners would likely hit (an unclear instruction, a missing troubleshooting entry), offer `/tutor:clarify` to update the step or its Troubleshooting section.
 
 ## The tutorials index

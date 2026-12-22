@@ -17,7 +17,7 @@ Follow section 0 of [finding-the-step.md](../../references/finding-the-step.md).
 ## Ground rules
 
 - **Don't edit the project's files**: no code, scenes, config or assets. If the learner explicitly asks you to fix something, it's their call: confirm once, then do it.
-- You may write the status in `docs/tutorials/README.md`, Review notes at the end of the tutorial (only if the learner wants them), and the learner profile `LEARNER.md` (preferences, and tier changes the learner agrees to).
+- You may write the status in `docs/tutorials/README.md`, Review notes at the end of the tutorial (only if the learner wants them), the learner profile `LEARNER.md` (preferences, and tier changes the learner agrees to), and learning records (see [learning-records.md](../../references/learning-records.md)).
 - Bash for reading and for running the project's own checks, builds, tests and linters. Nothing that changes source files, git state or installed packages.
 
 ## 1. Understanding questions: the learner's preference
@@ -81,6 +81,7 @@ Per step:
 Only if the preference is `on`, and only for steps with no blocking problems.
 
 - Ask about the step's "You'll learn" concepts and the reasons behind its choices, not facts they could look up. For example: "Why does this run in `_physics_process` rather than `_process`?"
+- If the learner has an active `misconception` record on a topic the step uses, one question can test whether the correction stuck. Don't say it's about an old mistake.
 - One or two questions per step, and no more than three in total when checking several steps. Pick the steps that teach the most.
 - One question at a time; wait for the answer. Accept "skip".
 - Respond briefly: what they got right, what was missing, and a link to the wiki entry if there is one. It's a check on understanding, not a test.
@@ -88,6 +89,12 @@ Only if the preference is `on`, and only for steps with no blocking problems.
 ## 6. Update progress
 
 - **Status**: set it to the first checked step with a blocking problem (`Step N of M`). If every checked step passes, set it to the step after the last one checked, or `Done` if that was the last step. Polish problems don't hold the status back.
-- **Tiers**: answers and mistakes are evidence. A clear answer on a New topic suggests moving it up; a blocking mistake or a shaky answer on a Known topic suggests moving it down. Suggest the move, and change `LEARNER.md` only if the learner agrees.
-- **Review notes**: offer to record the feedback. If they want it, append to the tutorial (or extend) a `## Review notes` section with today's date and a short line per step checked.
+- **Learning records**: follow [learning-records.md](../../references/learning-records.md). From a check, the usual records are:
+  - `gap`: a blocking problem (layers 1–3) that comes from not knowing the concept the step teaches. A typo or a slip isn't a gap.
+  - `misconception`: a wrong belief that came out in the code or an answer, and was corrected.
+  - `demonstrated`: a "You'll learn" part written without opening the reference solution, or a clear answer to an understanding question. If it settles an active `gap` or `misconception` on the same topic, mark that record superseded.
+
+  Most checks need none, or one. Tell the learner in one line what you recorded.
+- **Tiers**: answers and mistakes are evidence. A clear answer on a New topic suggests moving it up; a blocking mistake or a shaky answer on a Known topic suggests moving it down. Suggest the move, citing the record behind it, and change `LEARNER.md` only if the learner agrees.
+- **Review notes**: offer to record the feedback. If they want it, append to the tutorial (or extend) a `## Review notes` section with today's date and a short line per step checked. The tutorial is committed, so keep the notes about the code. What the learner knew or got wrong belongs in learning records, not here.
 - **At `Done`**: say what they've built, then point to the next step in the project's plan or roadmap if there is one (`/tutor:tutorial` writes it), or the tutorial's "Going further" exercises.

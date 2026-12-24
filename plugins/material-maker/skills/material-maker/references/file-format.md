@@ -11,13 +11,13 @@
     {
       "name": "bricks",
       "type": "bricks3",
-      "seed_int": 1234,
+      "seed_int": 1234567890,
       "parameters": { "rows": 6, "columns": 3, "mortar": 0.1, "bevel": 0.1 }
     },
     {
       "name": "random",
       "type": "fill_to_random_grey2",
-      "seed_int": 5678,
+      "seed_int": 3000000000,
       "parameters": {}
     },
     {
@@ -64,12 +64,93 @@
   not modify the result.
 * **seed_int** (0 to 4294967295) is the seed of nodes that use randomness. Always define it, with a
   different value for each node: the default seed depends on the position, so two noise nodes
-  without position nor seed generate the same image.
+  without position nor seed generate the same image. Use values that are **millions apart** over the whole
+  range: close values, such as 1, 2 and 3, generate the same image.
 * Always define **size** parameters: the value that is used when they are omitted may be small.
 * **generic_size** is the number of repetitions of variadic nodes, whose port names contain *#* in the
   node list. For example, a *blend2* node with "generic_size": 2 has inputs 0 (background),
   1 and 2 (layer 1 and its opacity), 3 and 4 (layer 2 and its opacity), and parameters
   *blend_type1*, *amount1*, *blend_type2* and *amount2*.
+
+## Groups
+
+A group is a node of type **graph** that contains its own nodes and connections. Use one for a part that is
+used twice, or that has one clear purpose:
+
+```json
+{
+  "name": "speckle",
+  "type": "graph",
+  "label": "Speckle",
+  "shortdesc": "Speckle",
+  "longdesc": "Height of small bumps, limited by a mask",
+  "seed_int": 2100000000,
+  "parameters": { "scale": 16 },
+  "nodes": [
+    {
+      "name": "gen_inputs", "type": "ios", "parameters": {},
+      "ports": [ { "name": "mask", "type": "f", "shortdesc": "Mask", "longdesc": "" } ]
+    },
+    {
+      "name": "gen_outputs", "type": "ios", "parameters": {},
+      "ports": [ { "name": "height", "type": "f", "shortdesc": "Height", "longdesc": "" } ]
+    },
+    {
+      "name": "gen_parameters", "type": "remote",
+      "parameters": { "scale": 16 },
+      "widgets": [
+        {
+          "name": "scale", "label": "Scale", "type": "linked_control",
+          "shortdesc": "Scale", "longdesc": "The number of bumps",
+          "linked_widgets": [
+            { "node": "noise", "widget": "scale_x" },
+            { "node": "noise", "widget": "scale_y" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "noise", "type": "perlin", "seed_int": 700000000,
+      "parameters": { "scale_x": 16, "scale_y": 16, "iterations": 4, "persistence": 0.5 }
+    },
+    { "name": "masked", "type": "math", "parameters": { "op": 2 } }
+  ],
+  "connections": [
+    { "from": "noise", "from_port": 0, "to": "masked", "to_port": 0 },
+    { "from": "gen_inputs", "from_port": 0, "to": "masked", "to_port": 1 },
+    { "from": "masked", "from_port": 0, "to": "gen_outputs", "to_port": 0 }
+  ]
+}
+```
+
+* The names *gen_inputs*, *gen_outputs* and *gen_parameters* are required. Outside the group, port numbers are the
+  positions in the *ports* arrays.
+* Each widget is a parameter of the group. It sets the parameters listed in **linked_widgets**, which can also
+  belong to a group inside this one. The **parameters** of the group contain its value.
+* The seed of a group is **added** to the seeds of the nodes inside: give each copy its own *seed_int*, or the
+  copies generate the same noise.
+* `check` shows problems inside a group as *speckle/noise*, and `preview --node speckle/noise` shows a node in it.
+* Output the height and the masks, not only the final color, so other layers can use them.
+* Make variants with parameters: gold and silver foil are the same group with other values, not two graphs.
+
+### Sharing a group between materials
+
+| | Group in the .ptex file | Shared node (.mmg file) |
+|---|---|---|
+| Material opens on another computer | Yes | Only when the .mmg file is installed there |
+| A change reaches other materials | No, each one has a copy | Yes, all that use it, after exporting them again |
+
+Use a group for a part of one material. Use a shared node when several materials need the same part, and
+**ask the user first**, because it writes outside their project and adds a file they must keep.
+
+To make one, save the group object without its *name* as *<type>.mmg* in the *shared_nodes* directory of the
+user data directory (*%APPDATA%\material_maker_2* on Windows). Create that directory if needed. Then use
+it as any other node: { "name": "speckle", "type": "<type>", "seed_int": 2100000000, "parameters": { "scale": 16 } }.
+Custom shader nodes can be shared in the same way.
+
+* Choose a type with a prefix, such as *myproject_speckle*, that no node in `list` has.
+* Keep a copy of the .mmg file beside the materials. Without it, `check` reports *Unknown node type*.
+* Do not rename, remove or reorder ports and parameters of a node that is in use. Make a new type instead.
 
 ## Connections
 

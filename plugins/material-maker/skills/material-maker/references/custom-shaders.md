@@ -1,7 +1,8 @@
 # Custom shader nodes
 
-When no node does what is needed, a node can be defined in the material itself, with type **shader** and
-a **shader_model** object. For example:
+A custom shader node is for the part of an effect that existing nodes cannot do, alone or combined: read
+"Prefer existing nodes" in SKILL.md first. It is defined in the material itself, with type **shader** and a
+**shader_model** object. For example:
 
 ```json
 {
@@ -10,6 +11,7 @@ a **shader_model** object. For example:
   "parameters": { "count": 8 },
   "shader_model": {
     "name": "Rings",
+    "longdesc": "Rings whose phase is changed by an input. The sine wave node has no such input.",
     "inputs": [
       { "name": "offset", "label": "Offset", "type": "f", "default": "0.0" }
     ],
@@ -44,9 +46,39 @@ a **shader_model** object. For example:
   implicit conversion from float to int.
 * To make the result tileable, use *fract* and *mod* so the edges match.
 
-Custom nodes can be reused in several materials by saving them as *<type>.mmg* files in the *shared_nodes*
-directory of the user data directory. Materials that use them can then only be opened on computers
-where they are installed, so it is safer to define them in the material.
+## What existing nodes replace
+
+Use `describe` to read the ports and parameters of these nodes.
+
+| GLSL code | Nodes |
+|---|---|
+| Hash, value noise, Perlin noise, FBM loops | `perlin`, `fbm4` (its *noise* parameter selects the type), `noise2` |
+| Distance to the nearest random point or cell border | `voronoi2` |
+| Facets with sharp creases (foil, crumpled paper, rock) | `shard_fbm` |
+| Scratches, dirt, brushed metal | `scratches2`, `dirt`, `noise_anisotropic` |
+| *fract(uv\*n)* to repeat a shape, with random offsets or rotations | `tiler`, `splatter`, `circle_splatter` |
+| Bricks, tiles, weaves, waves | `bricks3`, `beehive2`, `custom_tiles`, `weave2`, `pattern`, `sine_wave` |
+| Random value for each cell | the *fill* output of a pattern, then `fill_to_random_grey2` or `fill_to_random_color3` |
+| Random slope or gradient for each cell | the *fill* output of a pattern, then `fill_to_gradient2` |
+| Moving, rotating, scaling or mirroring *uv* | `transform2`, `mirror`, `kaleidoscope2` |
+| Adding a noise to *uv* | `warp`, `directional_warp`, `multi_warp2` |
+| Distance functions of circles, boxes, lines... | `shape`, or `sdcircle`, `sdbox`... with `sdboolean_v` or `sdsmoothboolean_v`, then `sdshow` |
+| *smoothstep* or *step* used as a threshold | `tones_step`; `tones_range` for a band |
+| Remapping a range, *pow*, curves | `tones_map`, `tonality`, `math` |
+| *min*, *max*, *abs*, *fract*, *mod*, products and sums | `math`; `smooth_minmax` for smooth versions |
+| *mix* of colors or layers with a mask | `blend2` |
+| Colors computed from a value | `colorize` |
+| Loops that average neighbours | `gaussian_blur`, `fast_blur`, `directional_blur2`, `slope_blur2` |
+| Several samples per pixel, to smooth thin lines | `supersample` |
+| Normals, occlusion or edges computed from a height | `normal_map2`, `occlusion2`, `edge_detect` |
+
+Reasons to keep a shader: each cell needs a calculation that the pattern nodes do not have, several
+outputs must share the same cells or random values, or the same result needs a long chain of `math` nodes.
+
+## Reusing custom nodes
+
+Put a custom node and the nodes around it in a group, or save it as a shared node: see "Groups" in
+[file-format.md](file-format.md).
 
 Nodes shared on the Material Maker website have type "website:<id>", and are downloaded when the
 material is loaded.

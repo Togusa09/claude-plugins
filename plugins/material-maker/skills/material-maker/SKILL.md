@@ -23,6 +23,16 @@ tools, the script starts it from a private directory that adds them; the install
 Use the script and not the executable: `--export-material` often crashes official 1.7 and 1.8
 builds, and they open their user interface when they do not know an option.
 
+## Cleanup
+
+When the user wants to uninstall this skill or remove what it saved, run this **before** the skill is uninstalled:
+
+    python <skill>/scripts/mm.py cleanup
+
+It deletes the location saved by `setup` and the cache. It keeps Material Maker, its settings, and all
+materials and textures. Only run it when the user asks: other commands create the cache again, and `setup`
+is then needed again.
+
 ## Workflow
 
 | Step | Command |

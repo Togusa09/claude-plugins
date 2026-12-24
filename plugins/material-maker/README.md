@@ -41,7 +41,31 @@ You get the textures and the `.ptex` file, so you can keep editing the material 
 
 - The Material Maker location is saved in `~/.material_maker_skill.json`.
 - A cache is kept in `%LOCALAPPDATA%\material-maker-skill` (`~/.cache/material-maker-skill` on Linux). Your Material Maker installation isn't modified.
+- Material Maker's own settings folder (`%APPDATA%\material_maker_2` on Windows) is shared with the skill. Each run adds logs there and saves `mm_config.ini` again, so don't change Material Maker's preferences while a skill command is running.
 - Searching for and downloading shared materials uses the public materialmaker.org API. Shared materials have their own licenses, and Claude gives you the credit line for any it uses.
+
+## Uninstall
+
+Clean up before you uninstall the plugin, because the cleanup command is part of it. Ask Claude to "clean up the Material Maker skill", or run this from the skill's folder:
+
+```
+python scripts/mm.py cleanup
+```
+
+Then uninstall the plugin:
+
+```
+/plugin uninstall material-maker@anarksoft-plugins
+```
+
+If you've already uninstalled it, delete these yourself, with no skill command running:
+
+| What | Windows | Linux |
+|---|---|---|
+| Saved Material Maker location (only exists after `setup`) | `%USERPROFILE%\.material_maker_skill.json` | `~/.material_maker_skill.json` |
+| Cache folder | `%LOCALAPPDATA%\material-maker-skill` | `~/.cache/material-maker-skill`, or `$XDG_CACHE_HOME/material-maker-skill` if that variable is set |
+
+The cache can contain a `material_maker.exe`. It's safe to delete: your installed copy stays. Material Maker, its settings, and your materials and textures are all kept.
 
 ## Maintenance
 

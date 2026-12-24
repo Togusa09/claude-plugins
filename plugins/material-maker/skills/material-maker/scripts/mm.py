@@ -260,6 +260,23 @@ def command_download(arguments):
         output, asset_line(asset), asset["name"], asset["author"], asset["license"], WEBSITE, arguments.id))
 
 
+def command_cleanup():
+    """Removes what this script saved. The executable in the cache may be a link: deleting it keeps the installed one."""
+    cache = cache_directory()
+    removed = []
+    try:
+        if cache.is_dir():
+            shutil.rmtree(cache)
+            removed.append(cache)
+        if CONFIG.is_file():
+            CONFIG.unlink()
+            removed.append(CONFIG)
+    except OSError as error:
+        raise Failure("Cleanup is not complete, close Material Maker if this script started it and try again: %s" % error)
+    print("\n".join("Removed %s" % p for p in removed) or "Nothing to remove")
+    print("Material Maker, its settings and your materials were not touched")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--mm", metavar="PATH", help="Material Maker executable, install directory or source directory "
@@ -296,6 +313,7 @@ def main():
     p = commands.add_parser("download", help="download a material found with search")
     p.add_argument("id", type=int)
     p.add_argument("-o", "--output", required=True, help="output file")
+    commands.add_parser("cleanup", help="remove the saved location and the cache, before uninstalling this skill")
     arguments = parser.parse_args()
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -304,6 +322,8 @@ def main():
             return command_search(arguments)
         if arguments.command == "download":
             return command_download(arguments)
+        if arguments.command == "cleanup":
+            return command_cleanup()
         config = json.loads(CONFIG.read_text(encoding="utf-8")) if CONFIG.is_file() else {}
         if arguments.command == "setup":
             path, config = arguments.path, {"godot": arguments.godot}

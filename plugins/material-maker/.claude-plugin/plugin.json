@@ -1,0 +1,9 @@
+{
+  "name": "material-maker",
+  "version": "0.1.0",
+  "description": "A skill that creates, checks, previews and exports procedural PBR materials (.ptex) with Material Maker, without opening its user interface.",
+  "author": {
+    "name": "Ben Hockley"
+  },
+  "keywords": ["material-maker", "pbr", "materials", "textures", "procedural", "game-assets", "godot", "unity", "unreal"]
+}

@@ -8,6 +8,7 @@ A Claude Code plugin marketplace.
 |---|---|
 | [tutor](plugins/tutor/README.md) | Writes hands-on tutorials for changes you want to make yourself, pitched to what you already know, plus a reference wiki of the theory behind them. |
 | [blender](plugins/blender/README.md) | A Blender technical artist agent that works through the Blender MCP server and exports game-ready FBX/glTF for Unity and Godot. |
+| [material-maker](plugins/material-maker/README.md) | Creates, checks, previews and exports procedural PBR materials with Material Maker, without opening its user interface. |
 
 ## Install
 

@@ -16,6 +16,11 @@
       "name": "blender",
       "source": "./plugins/blender",
       "description": "A Blender technical artist agent that works in a live Blender session through the Blender MCP server, plus a skill with the rules for exporting game-ready assets to Unity and Godot."
+    },
+    {
+      "name": "material-maker",
+      "source": "./plugins/material-maker",
+      "description": "A skill that creates, checks, previews and exports procedural PBR materials (.ptex) with Material Maker, without opening its user interface."
     }
   ]
 }

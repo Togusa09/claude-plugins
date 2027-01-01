@@ -1,6 +1,6 @@
 ---
 name: blender-pipeline
-description: Rules for getting assets out of Blender and into a game engine - units and axes, mesh hygiene, naming, rigging for humanoid retargeting, animation baking, and FBX/glTF export and verification settings for Unity and Godot. Use when preparing, checking or exporting Blender assets for a game engine.
+description: Rules for getting assets out of Blender and into a game engine - units and axes, one .blend per object with a linked assembly, mesh hygiene, naming, rigging for humanoid retargeting, animation baking, and FBX/glTF export and verification settings for Unity and Godot. Use when preparing, splitting, checking or exporting Blender assets for a game engine.
 ---
 
 # Blender to game engine pipeline
@@ -12,6 +12,52 @@ The project's own CLAUDE.md or asset docs override anything here. When a repo al
 - Metric units, Unit Scale 1.0, so 1 Blender unit = 1 m. Check `scene.unit_settings.scale_length == 1.0`.
 - Characters stand on the origin, face -Y (Blender's "front"), with feet at Z=0.
 - Set the object origin on purpose: at the feet for characters and props, at the hinge for doors, at the snap point for modular kit pieces.
+
+## One file per object
+
+Give each distinct object its own .blend, build script and export, so a change to one object means opening and reading only that object.
+
+An object is distinct if it could be placed, reused or exported on its own.
+
+- Keep together: an armature with its skinned meshes and actions, an object's moving parts (door and hinge, box and lid), and its LODs, colliders and sockets.
+- Do not split by material or by mesh piece. A task with one object stays one file, with no assembly.
+- A very large object, such as a ship, may be split into sections at natural seams. Keep the seam dimensions in `common.py` so both sides match.
+
+Use the project's own layout if it has one. Otherwise:
+
+```
+<Asset>/
+  <Asset>_assembly.blend
+  objects/<Object>.blend
+  shared/materials.blend      only when objects share materials; link them from here
+  scripts/common.py           helpers and shared dimensions
+  scripts/build_<object>.py
+  scripts/build_assembly.py
+  exports/<Object>.fbx        or the engine project's asset folder
+```
+
+**Object file.** Put the object in one collection named after it, standing at the world origin. Keep cameras, lights and reference objects outside that collection, because everything inside it appears in the assembly.
+
+**Assembly file.** It holds only placement, cameras, lights and scene-level animation.
+
+- Save the assembly in its final folder first. Then link each collection with `bpy.data.libraries.load(path, link=True, relative=True)` and place it with an empty: `instance_type='COLLECTION'`, `instance_collection=<the linked collection>`.
+- Edit geometry in the object file, never here. Use a library override only when the assembly must pose or animate a part inside a linked object.
+- Linked meshes are not in `scene.objects`. To measure, count or run clearance checks, go through `depsgraph.object_instances` and use each instance's `matrix_world`.
+- Moving the whole `<Asset>` folder is safe. Moving or renaming one object file breaks its link, and Blender only prints a warning. Check `is_missing` on every entry in `bpy.data.libraries` after opening.
+
+**Working on one object.** Open only its .blend, and read only its script and `common.py`. Open the assembly to check placement and fit, and for final renders.
+
+**Exports.** Export each object from its own file, named after the object. If an engine project already uses a combined export, keep producing that one unless told to replace it. When the engine has to rebuild the layout, report each object's placement transform.
+
+### Splitting an existing file
+
+Only when asked. Never change the original.
+
+1. List the proposed objects and what ties them together: parents, constraints, drivers, modifier targets, shared materials. Objects that depend on each other through constraints, drivers or modifiers stay in one file; say so in the report.
+2. Record each object's world transform and the original's numbers: mesh object count, evaluated triangles, world bounds.
+3. For each object, open the original, save it under the new name straight away, remove everything else, move the object to the origin and purge orphans. Shared materials get copied into every file this way, so move them to `shared/materials.blend` and link them if they should stay in step.
+4. Build the assembly from the recorded transforms.
+5. Compare the assembly with the original: the same counts and bounds, and a matching render from the same camera.
 
 ## Mesh hygiene (check before every export)
 

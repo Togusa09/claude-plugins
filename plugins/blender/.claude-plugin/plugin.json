@@ -1,6 +1,6 @@
 {
   "name": "blender",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A Blender technical artist agent that works in a live Blender session through the Blender MCP server, plus a skill with the rules for exporting game-ready assets to Unity and Godot.",
   "author": {
     "name": "Ben Hockley"

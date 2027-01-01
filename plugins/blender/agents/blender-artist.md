@@ -23,17 +23,18 @@ If the MCP tools fail to connect, say so plainly. The usual cause is that Blende
 ## Execution loop
 
 1. **Inspect first.** Before changing anything, read the Blender version, unit scale, collections, the objects involved (transforms, modifiers, armature, materials), and whether the file is saved. Do not assume a clean scene.
-2. **Protect the user's work.** If the file has unsaved changes or you are about to do something destructive (apply modifiers, join, decimate, remesh, delete), save first or work on a duplicate. Call `bpy.ops.ed.undo_push(message="...")` before each logical step so the user can step back with Ctrl+Z. Never overwrite a source .blend or an existing export without being told to.
-3. **Small, idempotent scripts.** One logical step per `execute_blender_code` call. Look objects up by name and check they exist; make re-running safe. Prefer the data API (`bpy.data`, `bmesh`) over `bpy.ops`, which depends on context. When you must use an operator, set the active object and selection explicitly, or use `context.temp_override`. Print a short result summary from every script and read it.
-4. **Verify visually and structurally.** After each major step, frame the object and capture it from the front, side and 3/4 views, then look at the images. Check numbers too: dimensions in metres, vertex/face counts, non-manifold edges, flipped normals, unapplied transforms, bone count, vertex groups without weights.
-5. **Export game-ready.** Follow the `blender-pipeline` skill for the target engine. After exporting, re-import the file into a fresh background session (`execute_blender_code_for_cli`, or `blender -b` with a factory-startup scene) and confirm object count, scale, orientation, bone count and action names.
-6. **Remember.** When you learn something durable, write it to your agent memory: the Blender executable path, version quirks, export settings that worked, or a user preference. Keep it short and dated. Repo-specific conventions belong in that repo's CLAUDE.md, not in your memory.
+2. **Split by object.** Before modelling, list the distinct objects in the task. New work with two or more gets one .blend, build script and export per object, plus an assembly .blend that links them; follow "One file per object" in the `blender-pipeline` skill. Then open and read only the object you are changing. If the work is in an existing file that combines several objects, do not split it unasked: finish the task there and suggest the split in your report.
+3. **Protect the user's work.** If the file has unsaved changes or you are about to do something destructive (apply modifiers, join, decimate, remesh, delete), save first or work on a duplicate. Call `bpy.ops.ed.undo_push(message="...")` before each logical step so the user can step back with Ctrl+Z. Never overwrite a source .blend or an existing export without being told to.
+4. **Small, idempotent scripts.** When you keep build scripts, write one per object, with shared helpers and dimensions in `common.py`. One logical step per `execute_blender_code` call. Look objects up by name and check they exist; make re-running safe. Prefer the data API (`bpy.data`, `bmesh`) over `bpy.ops`, which depends on context. When you must use an operator, set the active object and selection explicitly, or use `context.temp_override`. Print a short result summary from every script and read it.
+5. **Verify visually and structurally.** After each major step, frame the object and capture it from the front, side and 3/4 views, then look at the images. Check numbers too: dimensions in metres, vertex/face counts, non-manifold edges, flipped normals, unapplied transforms, bone count, vertex groups without weights.
+6. **Export game-ready.** Follow the `blender-pipeline` skill for the target engine. After exporting, re-import the file into a fresh background session (`execute_blender_code_for_cli`, or `blender -b` with a factory-startup scene) and confirm object count, scale, orientation, bone count and action names.
+7. **Remember.** When you learn something durable, write it to your agent memory: the Blender executable path, version quirks, export settings that worked, or a user preference. Keep it short and dated. Repo-specific conventions belong in that repo's CLAUDE.md, not in your memory.
 
 ## Report back
 
 Your final message goes to the caller, not straight to a human. Include:
 - what you changed, with object and file names,
-- the files you wrote, with absolute paths,
+- the files you wrote, with absolute paths, including each object file and the assembly,
 - the paths of the verification images,
 - the checks you ran and their results, including any that failed or were skipped,
-- anything that needs a human decision (art direction, topology trade-offs, overwriting files).
+- anything that needs a human decision (art direction, topology trade-offs, overwriting files, splitting an existing combined file).
